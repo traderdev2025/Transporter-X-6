@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporter X | Logistics Partner</title>
+    
+    <!-- Fonts -->
+     <link rel="ico" href="img8.png">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Animation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ================= 1. CORPORATE THEME (TRELLA STYLE) ================= */
+        :root {
+            --primary: #00A99D;       /* التركواز الرسمي */
+            --primary-dark: #007a70;
+            --secondary: #1D2939;     /* كحلي غامق للنصوص */
+            --light-bg: #F9FAFB;      /* رمادي فاتح جداً للخلفيات */
+            --white: #FFFFFF;
+            
+            --text-main: #101828;
+            --text-muted: #667085;
+            
+            --border-radius: 8px;     /* حواف ناعمة رسمية */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --transition: 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--white);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        body[dir="ltr"] { font-family: 'Inter', sans-serif; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ================= 2. NAVBAR (CLEAN & STICKY) ================= */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #EAECF0;
+            position: sticky; top: 0; z-index: 1000;
+            padding: 15px 0;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; color: var(--secondary); }
+        .logo img { height: 40px; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; gap: 32px; }
+        .nav-link { font-weight: 600; color: var(--text-muted); font-size: 1rem; }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+        .lang-btn {
+            background: transparent; border: 1px solid #D0D5DD; padding: 8px 16px;
+            border-radius: 6px; font-weight: 600; cursor: pointer; color: var(--secondary);
+        }
+        .btn-primary {
+            background: var(--primary); color: white; padding: 10px 24px;
+            border-radius: 6px; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--secondary); }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed; top: 72px; left: 0; width: 100%; background: white;
+            border-bottom: 1px solid #eee; padding: 20px;
+            display: none; flex-direction: column; gap: 15px; box-shadow: var(--shadow);
+            z-index: 999;
+        }
+        .mobile-menu.active { display: flex; }
+
+        /* ================= 3. HERO SECTION (TRUCK BACKGROUND) ================= */
+        .hero {
+            height: 85vh; min-height: 600px; position: relative;
+            display: flex; align-items: center;
+            background: url('imeg.png') center/cover no-repeat; /* صورة الشاحنة */
+        }        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('imeg.png') center/cover no-repeat; opacity: 0.3; z-index: 1;
+        }        /* طبقة تعتيم احترافية */
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+            z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 700px; color: white; padding-right: 20px; }
+        
+        .hero h1 {
+            font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.25rem; color: #E0E0E0; margin-bottom: 40px; font-weight: 300;
+        }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-hero {
+            padding: 14px 32px; background: var(--primary); color: white;
+            border-radius: 6px; font-weight: 700; font-size: 1.1rem; cursor: pointer; border: none;
+        }
+        .btn-hero.outline { background: transparent; border: 2px solid white; }
+        .btn-hero.outline:hover { background: white; color: var(--secondary); }
+
+        .social-links { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+        .social-link { color: white; font-size: 1.5rem; transition: 0.3s; }
+        .social-link:hover { color: var(--primary); }
+
+        /* ================= 4. ABOUT & VISION (CLEAN GRID) ================= */
+        section { padding: 80px 0; }
+        .bg-light { background-color: var(--light-bg); }
+        
+        .section-header { text-align: center; margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .badge { color: var(--primary); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 10px; }
+        .section-title { font-size: 2.5rem; font-weight: 800; color: var(--secondary); margin-bottom: 15px; }
+        .section-desc { font-size: 1.1rem; color: var(--text-muted); }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-text p { margin-bottom: 20px; color: var(--text-muted); font-size: 1.05rem; }
+        
+        .vision-box {
+            background: white; padding: 30px; border-radius: var(--border-radius);
+            box-shadow: var(--shadow); border-right: 4px solid var(--primary); margin-top: 20px;
+        }
+        .vision-box h4 { color: var(--secondary); font-size: 1.2rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .vision-box h4 i { color: var(--primary); }
+
+        /* ================= 5. VALUES (GRID CARDS) ================= */
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .value-card {
+            background: white; padding: 30px; border-radius: var(--border-radius);
+            border: 1px solid #EAECF0; transition: var(--transition);
+        }
+        .value-card:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-5px); }
+        .v-icon { width: 50px; height: 50px; background: #F0FDF9; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+        .v-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: var(--secondary); }
+        .v-desc { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* ================= 6. SERVICES (CORPORATE GRID) ================= */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-item {
+            background: white; border: 1px solid #EAECF0; padding: 30px;
+            border-radius: var(--border-radius); transition: 0.3s;
+        }
+        .service-item:hover { border-color: var(--primary); }
+        .service-item h3 { font-size: 1.4rem; color: var(--secondary); margin-bottom: 15px; font-weight: 700; }
+        .service-item p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .s-link { color: var(--primary); font-weight: 700; margin-top: 15px; display: inline-block; cursor: pointer; }
+        
+        /* ================= 7. BLOG (FULL SECTION) ================= */
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .blog-card {
+            background: white; border-radius: var(--border-radius); overflow: hidden;
+            border: 1px solid #EAECF0; transition: 0.3s; display: flex; flex-direction: column;
+        }
+        .blog-card:hover { box-shadow: var(--shadow); transform: translateY(-5px); }
+        .blog-img { height: 200px; background-color: #eee; }
+        .blog-img img { width: 100%; height: 100%; object-fit: cover; }
+        .blog-content { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-cat { color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; display: block; }
+        .blog-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: var(--secondary); line-height: 1.4; }
+        .blog-text { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+        .blog-read { color: var(--secondary); font-weight: 700; text-decoration: underline; font-size: 0.9rem; }
+
+        /* ================= 8. APP DOWNLOAD ================= */
+        .app-section { background: var(--secondary); color: white; padding: 80px 0; text-align: center; }
+        .app-content h2 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 800; }
+        .app-content p { font-size: 1.2rem; color: #D0D5DD; margin-bottom: 40px; }
+        .store-btns { display: flex; justify-content: center; gap: 20px; }
+        .store-btn {
+            background: white; color: var(--secondary); padding: 12px 28px; border-radius: 8px;
+            display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .store-btn:hover { background: #F2F4F7; }
+
+        /* ================= 9. FOOTER & CONTACT ================= */
+        footer { background: #101828; color: #D0D5DD; padding: 64px 0 32px; font-size: 0.95rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; border-bottom: 1px solid #344054; padding-bottom: 40px; margin-bottom: 30px; }
+        .footer-brand h3 { color: white; font-size: 1.5rem; margin-bottom: 20px; }
+        .f-header { color: white; font-weight: 700; margin-bottom: 20px; }
+        .f-link { display: block; color: #98A2B3; margin-bottom: 12px; transition: 0.3s; }
+        .f-link:hover { color: white; }
+        
+        .copyright { text-align: center; color: #667085; }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        .floating-btn:hover { background: var(--primary-dark); }
+
+        .nav-buttons {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--primary); }
+
+        /* Welcome Modal (Clean) */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal-overlay.hidden { display: none; }
+        .w-card { background: white; padding: 40px; border-radius: 12px; width: 100%; max-width: 450px; text-align: center; position: relative; }
+        .close-w { position: absolute; top: 15px; right: 15px; cursor: pointer; font-size: 1.2rem; color: #999; }
+
+        /* Registration Modal */
+        .reg-modal { background: white; padding: 40px; border-radius: 12px; width: 100%; max-width: 500px; position: relative; }
+        .close-reg { position: absolute; top: 15px; right: 15px; cursor: pointer; font-size: 1.2rem; color: #999; }
+        .reg-tabs { display: flex; margin-bottom: 30px; border-bottom: 1px solid #eee; }
+        .tab-btn { flex: 1; padding: 12px; background: none; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--text-muted); transition: var(--transition); }
+        .tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-content.hidden { display: none; }
+        .reg-form { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+        .reg-form input { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        .reg-form input:focus { border-color: var(--primary); outline: none; }
+        .reg-form button { padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .reg-form button:hover { background: var(--primary-dark); }
+        .tab-content p { text-align: center; margin-top: 15px; }
+        .tab-content a { color: var(--primary); text-decoration: underline; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links, .nav-actions .btn-primary { display: none; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid, .services-grid, .footer-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 16px; }
+            section { padding: 60px 0; }
+
+            .nav-buttons{
+ 
+              flex-direction: row;
+        top: 100px;
+        z-index: 0;
+        
+
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero { height: 70vh; min-height: 500px; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .store-btns { flex-direction: column; gap: 10px; }
+            .values-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .value-card, .service-item { padding: 20px; }
+            .value-card:hover, .service-item:hover, .blog-card:hover { transform: none; box-shadow: none; }
+            .container { padding: 0 12px; }
+            section { padding: 50px 0; }
+            .reg-modal { padding: 20px; max-width: 90%; }
+            .reg-tabs { flex-direction: column; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { height: 50vh; min-height: 350px; background-size: cover; background-position: center; }
+            .hero h1 { font-size: 1.5rem; }
+            .hero p { font-size: 0.8rem; }
+            .section-title { font-size: 1.6rem; }
+            .btn-hero { padding: 10px 20px; font-size: 0.9rem; }
+            .store-btn { padding: 8px 16px; }
+            .container { padding: 0 6px; }
+            section { padding: 30px 0; }
+            .value-card, .service-item { padding: 15px; }
+            .blog-card { margin-bottom: 20px; }
+            .footer-grid { gap: 20px; }
+            .vision-box { padding: 20px; }
+        }
+        .social-links { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+        .social-link { color: white; font-size: 1.5rem; transition: 0.3s; }
+        .social-link:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal-overlay hidden">
+        <div class="reg-modal">
+            <i class="fa-solid fa-xmark close-reg" onclick="closeRegistrationModal()"></i>
+            <div class="reg-tabs">
+                <button class="tab-btn active" onclick="switchTab('driver')">سائق</button>
+                <button class="tab-btn" onclick="switchTab('user')">مستخدم</button>
+            </div>
+            <div id="driverTab" class="tab-content active">
+                <h3>تسجيل دخول السائق</h3>
+                <form class="reg-form">
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="password" placeholder="كلمة المرور" required>
+                    <button type="submit" class="btn-primary">دخول</button>
+                </form>
+                <p>ليس لديك حساب؟ <a href="#" onclick="showSignup('driver')">إنشاء حساب جديد</a></p>
+            </div>
+            <div id="userTab" class="tab-content">
+                <h3>تسجيل دخول المستخدم</h3>
+                <form class="reg-form">
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="password" placeholder="كلمة المرور" required>
+                    <button type="submit" class="btn-primary">دخول</button>
+                </form>
+                <p>ليس لديك حساب؟ <a href="#" onclick="showSignup('user')">إنشاء حساب جديد</a></p>
+            </div>
+            <div id="driverSignup" class="tab-content hidden">
+                <h3>إنشاء حساب سائق</h3>
+                <form class="reg-form">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="tel" placeholder="رقم الهاتف" required>
+                    <input type="password" placeholder="كلمة المرور" required>
+                    <input type="password" placeholder="تأكيد كلمة المرور" required>
+                    <button type="submit" class="btn-primary">إنشاء الحساب</button>
+                </form>
+                <p>لديك حساب بالفعل؟ <a href="#" onclick="showLogin('driver')">تسجيل الدخول</a></p>
+            </div>
+            <div id="userSignup" class="tab-content hidden">
+                <h3>إنشاء حساب مستخدم</h3>
+                <form class="reg-form">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="tel" placeholder="رقم الهاتف" required>
+                    <input type="password" placeholder="كلمة المرور" required>
+                    <input type="password" placeholder="تأكيد كلمة المرور" required>
+                    <button type="submit" class="btn-primary">إنشاء الحساب</button>
+                </form>
+                <p>لديك حساب بالفعل؟ <a href="#" onclick="showLogin('user')">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <img src="img8.png" alt=""> <span></span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#home" class="nav-link" data-i18n="navHome">الرئيسية</a>
+                <a href="#about" class="nav-link" data-i18n="navAbout">عن الشركة</a>
+                <a href="#services" class="nav-link" data-i18n="navServices">الخدمات</a>
+                <a href="#blog" class="nav-link" data-i18n="navBlog">المدونة</a>
+                <a href="#contact" class="nav-link" data-i18n="navContact" onclick="openRegistrationModal(); return false;">تواصل معنا</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="lang-btn" onclick="switchLang()" id="langBtn">English</button>
+                <a href="#download" class="btn-primary" data-i18n="btnApp">حمل التطبيق</a>
+                <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+            </div>
+        </div>
+    
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" class="nav-link" onclick="toggleMenu()">الرئيسية</a>
+            <a href="#about" class="nav-link" onclick="toggleMenu()">عن الشركة</a>
+            <a href="#services" class="nav-link" onclick="toggleMenu()">الخدمات</a>
+            <a href="#blog" class="nav-link" onclick="toggleMenu()">المدونة</a>
+            <a href="#contact" class="nav-link" onclick="openRegistrationModal(); toggleMenu(); return false;">تواصل معنا</a>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content" data-aos="fade-up">
+            <h1 data-i18n="heroTitle">مستقبل النقل اللوجستي <br> في ليبيا</h1>
+            <p data-i18n="heroDesc">نربط الأعمال بالسائقين عبر تكنولوجيا ذكية وموثوقة لضمان وصول بضائعك بأمان وسرعة.</p>
+            <div class="hero-btns">
+                <button class="btn-hero" onclick="openRegistrationModal()">تواصل معنا</button>
+                <a href="#services" class="btn-hero outline">خدماتنا</a>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+         
+        </div>
+                <div class="nav-buttons">
+        <button class="nav-btn" onclick="scrollToSection('home')"><i class="fa-solid fa-home"></i></button>
+        <button class="nav-btn" onclick="scrollToSection('about')"><i class="fa-solid fa-info"></i></button>
+        <button class="nav-btn" onclick="scrollToSection('values')"><i class="fa-solid fa-star"></i></button>
+        <button class="nav-btn" onclick="scrollToSection('services')"><i class="fa-solid fa-cogs"></i></button>
+        <button class="nav-btn" onclick="scrollToSection('blog')"><i class="fa-solid fa-blog"></i></button>
+        <button class="nav-btn" onclick="scrollToSection('download')"><i class="fa-solid fa-download"></i></button>
+        <button class="nav-btn" onclick="scrollToSection('contact')"><i class="fa-solid fa-envelope"></i></button>
+    </div>
+        
+    </section>
+
+    <!-- About Section -->
+    <section class="bg-light" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div data-aos="fade-right">
+                    <span class="badge" data-i18n="aboutBadge">من نحن</span>
+                    <h2 class="section-title" data-i18n="aboutTitle">نغير مفهوم النقل</h2>
+                    <p style="margin-bottom:20px;" data-i18n="aboutDesc">ترانسبورتر إكس شركة ناشئة طموحة تسعى لرقمنة قطاع النقل في ليبيا، وتوفير حلول لوجستية مبتكرة تخدم الأفراد والشركات على حد سواء.</p>
+                    
+                    <div class="vision-box">
+                        <h4><i class="fa-solid fa-eye"></i> <span data-i18n="visTitle">الرؤية</span>
+                        </h4>
+                        <p style="font-size:0.95rem; color:#666;" data-i18n="visTxt">أن نكون المنصة رقم 1 في  أن نصبح المنصة الأولى عالميًا التي تمنح السائقين أعلى قيمة ممكنة من الدخل والفرص،
+وأن نكون التطبيق الرائد في أفريقيا والشرق الأوسط في حلول نقل البضائع الذكية،
+مع بناء منظومة تجعل من كل سائق تاجرًا ناجحًا يملك مستقبلًا ماليًا حقيقيًا..</p>
+                    </div>
+                    <div class="vision-box">
+                        <h4><i class="fa-solid fa-bullseye"></i> <span data-i18n="misTitle">المهمة</span></h4>
+                        <p style="font-size:0.95rem; color:#666;" data-i18n="misTxt">تمكين السائقين من تحقيق دخل مستقر وعادل يعتمد على التكنولوجيا.
+توفير تجربة نقل بضائع أسرع، أوثق، وأكثر شفافية لأصحاب البضائع.
+بناء شبكة نقل تعتمد على الذكاء الاصطناعي لتوزيع الطلبات بشكل ذكي يضمن العدالة للجميع.
+خلق فرص اقتصادية جديدة للسائقين والناقلين في كل مدينة نعمل بها.
+دعم منظومة محلية قوية تجعل التاجر الصغير والكبير يستفيد من خدماتنا بدون تعقيد..</p>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <!-- صورة تعبيرية عن اللوجستيات -->
+                    <img src="imeg3.png" style="border-radius:12px; box-shadow:var(--shadow);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section id="values">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge" data-i18n="valBadge">القيم</span>
+                <h2 class="section-title" data-i18n="valTitle">ما نؤمن به</h2>
+                <p class="section-desc">مبادئنا الأساسية التي تقودنا نحو النجاح</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="v-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4 class="v-title" data-i18n="v1T">المسؤولية</h4>
+                    <p class="v-desc" data-i18n="v1D">نلتزم تجاه السائقين والتجار والمجتمع بتقديم خدمة عادلة، موثوقة، وآمنة.</p>
+                </div>
+                <div class="value-card">
+                    <div class="v-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h4 class="v-title" data-i18n="v2T">الابتكار</h4>
+                    <p class="v-desc" data-i18n="v2D">نستخدم أحدث التقنيات لخلق خدمات جديدة تغيّر مستقبل النقل في المنطقة</p>
+                </div>
+                <div class="value-card">
+                    <div class="v-icon"><i class="fa-solid fa-users"></i></div>
+                    <h4 class="v-title" data-i18n="v3T">الاحترام</h4>
+                    <p class="v-desc" data-i18n="v3D">عامل كل سائق وكل تاجر مهما كان حجمه كعميلٍ مهمّ، ونبني علاقة طويلة الأمد.</p>
+                </div>
+                <div class="value-card">
+                    <div class="v-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h4 class="v-title" data-i18n="v4T">الشفافية</h4>
+                    <p class="v-desc" data-i18n="v4D">كل عملية، كل رسوم، كل تقييم — واضحة بالكامل بدون أي غموض.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="bg-light" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge" data-i18n="srvBadge">الخدمات</span>
+                <h2 class="section-title" data-i18n="srvTitle">حلول لكل احتياجاتك</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-item">
+                    <h3 data-i18n="s1Title">نقل البضائع</h3>
+                    <p data-i18n="s1Desc">نقل احترافي داخل المدن مع شبكة سائقين موثوقة.</p>
+                    <div class="service-details" id="details1" style="display:none; margin-top:10px; color:#666; font-size:0.9rem;" data-i18n="s1Details">
+                        <p>نقدم خدمة نقل سريعة وآمنة للبضائع داخل المدن الليبية. مع تتبع فوري وتأمين شامل.</p>
+                    </div>
+                    <span class="s-link" onclick="toggleDetails(1)" style="cursor:pointer;">اقرأ المزيد &larr;</span>
+                </div>
+                <div class="service-item">
+                    <h3 data-i18n="s2Title">النقل بين المدن</h3>
+                    <p data-i18n="s2Desc">خدمة سريعة وآمنة للربط بين المدن الليبية.</p>
+                    <div class="service-details" id="details2" style="display:none; margin-top:10px; color:#666; font-size:0.9rem;" data-i18n="s2Details">
+                        <p>نقل بين المدن بأسعار تنافسية مع ضمان السلامة والسرعة. تغطية جميع الطرق الرئيسية.</p>
+                    </div>
+                    <span class="s-link" onclick="toggleDetails(2)" style="cursor:pointer;">اقرأ المزيد &larr;</span>
+                </div>
+                <div class="service-item">
+                    <h3 data-i18n="s3Title">خدمات الشركات</h3>
+                    <p data-i18n="s3Desc">عقود شهرية وسنوية للمصانع والشركات الكبرى.</p>
+                    <div class="service-details" id="details3" style="display:none; margin-top:10px; color:#666; font-size:0.9rem;">
+                        <p>حلول مخصصة للشركات مع عقود طويلة الأمد وخصومات خاصة. إدارة شاملة للنقل.</p>
+                    </div>
+                    <span class="s-link" onclick="toggleDetails(3)" style="cursor:pointer;">اقرأ المزيد &larr;</span>
+                </div>
+                <div class="service-item">
+                    <h3 data-i18n="s4Title">التجارة الإلكترونية</h3>
+                    <p data-i18n="s4Desc">توصيل طلبات المتاجر وإدارة المرتجعات.</p>
+                    <div class="service-details" id="details4" style="display:none; margin-top:10px; color:#666; font-size:0.9rem;">
+                        <p>دعم كامل للتجارة الإلكترونية مع توصيل سريع وتتبع الطلبات في الوقت الفعلي.</p>
+                    </div>
+                    <span class="s-link" onclick="toggleDetails(4)" style="cursor:pointer;">اقرأ المزيد &larr;</span>
+                </div>
+                <div class="service-item">
+                    <h3 data-i18n="s5Title">إدارة الأسطول</h3>
+                    <p data-i18n="s5Desc">تتبع وتحليل أداء المركبات وتوزيع المهام.</p>
+                    <div class="service-details" id="details5" style="display:none; margin-top:10px; color:#666; font-size:0.9rem;">
+                        <p>نظام إدارة متقدم للأسطول مع تحليلات وتقارير لتحسين الكفاءة والسلامة.</p>
+                    </div>
+                    <span class="s-link" onclick="toggleDetails(5)" style="cursor:pointer;">اقرأ المزيد &larr;</span>
+                </div>
+                <div class="service-item">
+                    <h3 data-i18n="s6Title">برنامج السائقين</h3>
+                    <p data-i18n="s6Desc">فرصة دخل ثابت ومكافآت مجزية للسائقين.</p>
+                    <div class="service-details" id="details6" style="display:none; margin-top:10px; color:#666; font-size:0.9rem;">
+                        <p>انضم إلى شبكتنا واستفد من دخل ثابت ومكافآت إضافية بناءً على الأداء.</p>
+                    </div>
+                    <span class="s-link" onclick="toggleDetails(6)" style="cursor:pointer;">اقرأ المزيد &larr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="blogTitle">أحدث المقالات</h2>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500" alt="Blog"></div>
+                    <div class="blog-content">
+                        <span class="blog-cat" data-i18n="b1Cat">أخبار الشركة</span>
+                        <h3 class="blog-title" data-i18n="b1Title">توسع جديد في المنطقة الجنوبية</h3>
+                        <p class="blog-excerpt" data-i18n="b1Excerpt">نعلن عن بدء خدماتنا في سبها والكفرة...</p>
+                        <a href="#" class="blog-read" data-i18n="readArticle">اقرأ المقال</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=500" alt="Blog"></div>
+                    <div class="blog-content">
+                        <span class="blog-cat" data-i18n="b2Cat">تكنولوجيا</span>
+                        <h3 class="blog-title" data-i18n="b2Title">إطلاق ميزة الدفع الإلكتروني</h3>
+                        <p class="blog-excerpt" data-i18n="b2Excerpt">الآن يمكنك الدفع عبر البطاقات المصرفية...</p>
+                        <a href="#" class="blog-read" data-i18n="readArticle">اقرأ المقال</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=500" alt="Blog"></div>
+                    <div class="blog-content">
+                        <span class="blog-cat" data-i18n="b3Cat">نصائح</span>
+                        <h3 class="blog-title" data-i18n="b3Title">كيف تختار الشاحنة المناسبة؟</h3>
+                        <p class="blog-excerpt" data-i18n="b3Excerpt">دليل شامل لاختيار نوع الشاحنة حسب بضاعتك...</p>
+                        <a href="#" class="blog-read" data-i18n="readArticle">اقرأ المقال</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><img src="imges.jpg" alt="Blog"></div>
+                    <div class="blog-content">
+                        <span class="blog-cat">أخبار الشركة</span>
+                        <h3 class="blog-title">شراكة جديدة مع شركات النفط</h3>
+                        <p class="blog-excerpt">نعلن عن شراكة استراتيجية لنقل المواد النفطية...</p>
+                        <a href="#" class="blog-read">اقرأ المقال</a>
+                    </div>
+                </div>
+                
+                
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500" alt="Blog"></div>
+                    <div class="blog-content">
+                        <span class="blog-cat">خدمات</span>
+                        <h3 class="blog-title">تحسينات في خدمة التوصيل</h3>
+                        <p class="blog-excerpt">نقدم تحديثات جديدة لضمان أسرع توصيل...</p>
+                        <a href="#" class="blog-read">اقرأ المقال</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" alt="Blog"></div>
+                    <div class="blog-content">
+                        <span class="blog-cat">سائقين</span>
+                        <h3 class="blog-title">برنامج تدريب السائقين</h3>
+                        <p class="blog-excerpt">دورات تدريبية مجانية للسائقين الجدد...</p>
+                        <a href="#" class="blog-read">اقرأ المقال</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=500" alt="Blog"></div>
+                    <div class="blog-content">
+                        <span class="blog-cat">ابتكار</span>
+                        <h3 class="blog-title">استخدام الذكاء الاصطناعي في النقل</h3>
+                        <p class="blog-excerpt">كيف يساعد الذكاء الاصطناعي في تحسين الخدمات...</p>
+                        <a href="#" class="blog-read">اقرأ المقال</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download -->
+    <section class="app-download" id="download">
+        <div class="container app-content">
+            <h2 data-i18n="appTitle">حمل التطبيق الآن</h2>
+            <p>انضم إلى شبكة ترانسبورتر إكس. متوفر للسائقين والعملاء.</p>
+            <div class="store-btns">
+                <a href="#" class="store-btn">
+                    <i class="fa-brands fa-apple"></i>
+                    <div class="btn-text"><span>Download on</span><strong>App Store</strong></div>
+                </a>
+                <a href="#" class="store-btn">
+                    <i class="fa-brands fa-google-play"></i>
+                    <div class="btn-text"><span>GET IT ON</span><strong>Google Play</strong></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="margin-bottom:20px;"><img src="imges.jpg" alt="TX"> <span style="color:white;">Transporter X</span></div>
+                    <p style="color:#98A2B3;">شريكك اللوجستي الموثوق في ليبيا.</p>
+                </div>
+                <div>
+                    <h4 class="f-title">الشركة</h4>
+                    <a href="#about" class="f-link">من نحن</a>
+                    <a href="#services" class="f-link">الخدمات</a>
+                    <a href="#blog" class="f-link">المدونة</a>
+                </div>
+                <div>
+                    <h4 class="f-title">تواصل معنا</h4>
+                    <p style="color:#98A2B3; margin-bottom:10px;">info@transporterx.ly</p>
+                    <p style="color:#98A2B3;">+218 91 000 0000</p>
+                    <p style="color:#98A2B3;"><span style="margin-left:5px;">🇱🇾</span> طرابلس، ليبيا</p>
+                </div>
+                <div>
+                    <h4 class="f-title">قانوني</h4>
+                    <a href="#" class="f-link">سياسة الخصوصية</a>
+                    <a href="#" class="f-link">الشروط والأحكام</a>
+                </div>
+            </div>
+            <div style="border-top:1px solid #344054; margin-top:40px; padding-top:20px; text-align:center; color:#667085;">
+                © 2025 Transporter X. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800 });
+
+        function closeWelcome() { document.getElementById('welcomeModal').style.display = 'none'; }
+        
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu.style.display === 'flex') {
+                menu.style.display = 'none';
+            } else {
+                menu.style.display = 'flex';
+            }
+        }
+
+        function toggleDetails(id) {
+            const details = document.getElementById('details' + id);
+            if (details.style.display === 'none' || details.style.display === '') {
+                details.style.display = 'block';
+            } else {
+                details.style.display = 'none';
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.querySelector('.scroll-to-top');
+            if (window.scrollY > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Registration Modal Functions
+        function openRegistrationModal() {
+            document.getElementById('registrationModal').classList.remove('hidden');
+        }
+
+        function closeRegistrationModal() {
+            document.getElementById('registrationModal').classList.add('hidden');
+        }
+
+        function switchTab(type) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(type + 'Tab').classList.add('active');
+            document.querySelector(`[onclick="switchTab('${type}')"]`).classList.add('active');
+        }
+
+        function showSignup(type) {
+            document.getElementById(type + 'Tab').classList.remove('active');
+            document.getElementById(type + 'Signup').classList.add('active');
+        }
+
+        function showLogin(type) {
+            document.getElementById(type + 'Signup').classList.remove('active');
+            document.getElementById(type + 'Tab').classList.add('active');
+        }
+
+        // Prevent form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.reg-form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('تم إرسال النموذج بنجاح! (هذا مجرد نموذج تجريبي)');
+                });
+            });
+        });
+
+        const dict = {
+            ar: {
+                navHome: "الرئيسية", navAbout: "من نحن", navServices: "الخدمات", navBlog: "المدونة", navContact: "تواصل معنا",
+                btnApp: "حمل التطبيق", heroTitle: "مستقبل النقل الذكي في ليبيا", heroDesc: "منصة رقمية تربط الأفراد والشركات بأفضل السائقين.",
+                aboutBadge: "من نحن", aboutTitle: "نغير مفهوم النقل", aboutDesc: "ترانسبورتر إكس هو تطبيق نقل ذكي قائم على توفير حلول لوجستية مبتكرة.",
+                visTitle: "الرؤية", visTxt: "أن نصبح المنصة الأولى.", misTitle: "المهمة", misTxt: "تمكين السائقين وتسهيل النقل.",
+                valTitle: "قيمنا الأساسية", v1T: "المسؤولية", v1D: "خدمة موثوقة.", v2T: "الابتكار", v2D: "أحدث التقنيات.",
+                v3T: "الانضباط", v3D: "العمل بروح الفريق.", v4T: "الاحترام", v4D: "علاقات طويلة الأمد.", v5T: "الشفافية", v5D: "وضوح تام.",
+                srvTitle: "خدماتنا", s1Title: "نقل البضائع", s1Desc: "نقل داخل المدن.", s2Title: "بين المدن", s2Desc: "شحن سريع.",
+                s3Title: "للشركات", s3Desc: "عقود شهرية.", s4Title: "تجارة إلكترونية", s4Desc: "توصيل للمتاجر.",
+                s5Title: "إدارة الأسطول", s5Desc: "تتبع المركبات.", s6Title: "برنامج السائقين", s6Desc: "دخل ثابت.",
+                blogTitle: "أحدث الأخبار", b1Cat: "أخبار الشركة", b1Title: "توسع جديد في المنطقة الجنوبية", b1Excerpt: "نعلن عن بدء خدماتنا في سبها والكفرة...",
+                b2Cat: "تكنولوجيا", b2Title: "إطلاق ميزة الدفع الإلكتروني", b2Excerpt: "الآن يمكنك الدفع عبر البطاقات المصرفية...",
+                b3Cat: "نصائح", b3Title: "كيف تختار الشاحنة المناسبة؟", b3Excerpt: "دليل شامل لاختيار نوع الشاحنة حسب بضاعتك...",
+                readArticle: "اقرأ المقال", appTitle: "حمل التطبيق الآن"
+            },
+            en: {
+                navHome: "Home", navAbout: "About Us", navServices: "Services", navBlog: "Blog", navContact: "Contact",
+                btnApp: "Download App", heroTitle: "Future of Logistics in Libya", heroDesc: "Connecting businesses with the best drivers.",
+                aboutBadge: "About Us", aboutTitle: "Changing Transport", aboutDesc: "Smart app providing innovative logistics solutions.",
+                visTitle: "Vision", visTxt: "To be the #1 Platform.", misTitle: "Mission", misTxt: "Empower drivers & facilitate transport.",
+                valTitle: "Core Values", v1T: "Responsibility", v1D: "Reliable service.", v2T: "Innovation", v2D: "Latest tech.",
+                v3T: "Discipline", v3D: "Team spirit.", v4T: "Respect", v4D: "Long-term relations.", v5T: "Transparency", v5D: "Full clarity.",
+                srvTitle: "Services", s1Title: "Cargo", s1Desc: "City transport.", s2Title: "Intercity", s2Desc: "Fast shipping.",
+                s3Title: "Enterprise", s3Desc: "Monthly contracts.", s4Title: "E-Commerce", s4Desc: "Store delivery.",
+                s5Title: "Fleet", s5Desc: "Tracking.", s6Title: "Drivers", s6Desc: "Steady income.",
+                blogTitle: "Latest News", b1Cat: "Company News", b1Title: "New Expansion in the Southern Region", b1Excerpt: "We announce the start of our services in Sabha and Al-Kufra...",
+                b2Cat: "Technology", b2Title: "Launch of Electronic Payment Feature", b2Excerpt: "Now you can pay via bank cards...",
+                b3Cat: "Tips", b3Title: "How to Choose the Right Truck?", b3Excerpt: "A comprehensive guide to choosing the type of truck according to your cargo...",
+                readArticle: "Read Article", appTitle: "Download App Now"
+            }
+        };
+
+        let lang = 'ar';
+        function switchLang() {
+            lang = lang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+            document.getElementById('langBtn').innerText = lang === 'ar' ? 'English' : 'عربي';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if(dict[lang][k]) el.innerHTML = dict[lang][k];
+            });
+        }
+    </script>
+
+
+
+    <button class="floating-btn" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i></button>
+
+</body>
+</html>
